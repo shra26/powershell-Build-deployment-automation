@@ -2,4 +2,4 @@
 \ClearScript\
 \PostPreRules\
 \SSOCertificate\
-C:\Users\sgowda\Desktop\powershellScripts\deploy\testpublish\Web.config
+C:\Users\user\Desktop\powershellScripts\deploy\testpublish\Web.config

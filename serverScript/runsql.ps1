@@ -27,8 +27,8 @@ Windows credentials of current user:
  
 2) Execute on remote SQL Server Express with   
 machine name 'SQLSrvr'  the script CreateDB.sql, which is placed in C:\MyTSQLScripts\ and  
-contains 'GO' statements, using SQL Server user name 'sa' and password 'S@Passw0rd': 
-.\runsql.ps1 -server SQLSrvr\SQLEXPRESS -dbname master -file C:\MyTSQLScripts\CreateDB.sql -go -u sa -p S@Passw0rd 
+contains 'GO' statements, using SQL Server user name 'sa' and password '<password>': 
+.\runsql.ps1 -server SQLSrvr\SQLEXPRESS -dbname master -file C:\MyTSQLScripts\CreateDB.sql -go -u sa -p <password> 
  
 ---------------------------------------------------------------------------#> 
 #Script parameters 
@@ -79,7 +79,12 @@ $SQLConnection = New-Object System.Data.SqlClient.SqlConnection
 #The MS SQL Server user and password is specified 
 if($u -and $p) 
 { 
-    $SQLConnection.ConnectionString = "Server=" + $server + ";Database="  + $dbname + ";User ID= "  + $u + ";Password="  + $p + ";" 
+    $csb = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
+    $csb["Server"] = $server
+    $csb["Database"] = $dbname
+    $csb["User ID"] = $u
+    $csb["Password"] = $p
+    $SQLConnection.ConnectionString = $csb.ConnectionString
 } 
 #The MS SQL Server user and password is not specified - using the Windows user credentials 
 else 
