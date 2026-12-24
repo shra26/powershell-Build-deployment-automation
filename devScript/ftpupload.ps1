@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 #----------------Configs Download------------#
-$Global:BaseDirectory = "C:\Users\sgowda\Desktop\powershellScripts\"
+$Global:BaseDirectory = "C:\Users\user\Desktop\powershellScripts\"
 $Global:BaseConfig = "config.json"
 try {
 $Global:Config = Get-Content "$BaseDirectory$BaseConfig" -Raw -ErrorAction:SilentlyContinue -WarningAction:SilentlyContinue | ConvertFrom-Json -ErrorAction:SilentlyContinue -WarningAction:SilentlyContinue
